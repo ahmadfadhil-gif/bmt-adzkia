@@ -397,7 +397,7 @@ tentang_body = f"""
 # ---------------------------------------------------------------------------
 legalitas_body = f"""
 {crumb([("Beranda","index.html"),("Profil Koperasi","profil.html"),("Legalitas",None)])}
-{page_head_block("Legalitas", "Data badan hukum dan penghargaan KSPPS BMT Barokatul Adzkia Kebumen.")}
+{page_head_block("Legalitas", "Data badan hukum dan penghargaan KSPPS BMT Barokatul Adzkia.")}
   <section>
     <div class="wrap">
 
