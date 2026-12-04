@@ -540,3 +540,15 @@ footer{background:#0D2A1D;color:#C9D6CC;padding:50px 0 22px;font-size:14px}
 .map-link{margin:14px 0 0}
 .map-open{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:11px 22px;border-radius:6px;font-weight:600;font-size:14px;border:1.5px solid var(--blue);transition:background .2s}
 .map-open:hover,.map-open:focus-visible{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* ===== Arsip foto (Sejarah) ===== */
+.arsip-sec .section-head p{margin:6px 0 0;color:var(--ink-soft);font-size:14px}
+.arsip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.arsip-item{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.arsip-item .gal-photo{margin:0;border-radius:0;aspect-ratio:3/2}
+.arsip-item .gal-photo img{height:100%;object-fit:cover}
+.arsip-item figcaption{padding:12px 14px 14px}
+.arsip-item figcaption b{display:block;font-size:14.5px;line-height:1.35;color:var(--navy)}
+.arsip-item figcaption span{display:block;margin-top:3px;font-size:13px;color:var(--ink-soft)}
+@media (max-width:860px){.arsip-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.arsip-grid{grid-template-columns:1fr}}

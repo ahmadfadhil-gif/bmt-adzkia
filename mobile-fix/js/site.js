@@ -280,7 +280,7 @@ document.addEventListener('DOMContentLoaded', function () {
 /* ===== Gallery: filter kegiatan + lightbox ===== */
 (function(){
   var evs = document.querySelectorAll('.gal-event');
-  if(!evs.length) return;
+  if(!document.querySelector('.gal-photo')) return;
   var chips = document.querySelectorAll('.gal-chip');
   function applyFilter(f){
     chips.forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-f')===f); });
@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   chips.forEach(function(c){ c.addEventListener('click', function(){ applyFilter(c.getAttribute('data-f')); }); });
   var h = (location.hash||'').replace('#','');
-  if(h && document.querySelector('.gal-chip[data-f="'+h+'"]')) applyFilter(h);
+  if(evs.length && h && document.querySelector('.gal-chip[data-f="'+h+'"]')) applyFilter(h);
 
   var lb = document.createElement('div');
   lb.className = 'lb'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true'); lb.setAttribute('aria-label','Tampilan foto');
@@ -307,7 +307,7 @@ document.addEventListener('DOMContentLoaded', function () {
     cap.appendChild(t); cap.appendChild(s);
   }
   function open(a){
-    var ev = a.closest('.gal-event');
+    var ev = a.closest('.gal-event, .gal-group');
     list = Array.prototype.slice.call(ev.querySelectorAll('.gal-photo'));
     lastFocus = a; lb.classList.add('open'); document.body.style.overflow = 'hidden';
     show(list.indexOf(a)); lb.querySelector('.lb-x').focus();
