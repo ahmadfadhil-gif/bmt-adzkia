@@ -333,3 +333,18 @@ document.addEventListener('DOMContentLoaded', function () {
     if(Math.abs(dx) > 50) show(idx + (dx<0 ? 1 : -1));
   }, {passive:true});
 })();
+
+/* ===== Peta: pilih kantor ===== */
+(function(){
+  var tabs = document.querySelectorAll('.map-tabs button');
+  var frame = document.getElementById('mapFrame'), open = document.getElementById('mapOpen');
+  if(!tabs.length || !frame) return;
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.toggle('on', x===t); });
+      frame.src = 'https://www.google.com/maps?q=' + t.dataset.lat + ',' + t.dataset.lng + '&z=17&output=embed';
+      frame.title = 'Lokasi ' + t.dataset.name + ' KSPPS BMT Barokatul Adzkia';
+      if(open) open.href = t.dataset.link;
+    });
+  });
+})();

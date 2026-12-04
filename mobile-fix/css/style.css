@@ -534,3 +534,9 @@ footer{background:#0D2A1D;color:#C9D6CC;padding:50px 0 22px;font-size:14px}
 .lb button:hover{background:rgba(255,255,255,.28)}
 .lb-x{top:10px;right:10px}.lb-p{left:10px;top:50%;margin-top:-22px}.lb-n{right:10px;top:50%;margin-top:-22px}
 @media (max-width:600px){.lb-p,.lb-n{top:auto;bottom:10px;margin:0}.lb-cap{padding:14px 64px}}
+
+/* ===== Peta lokasi ===== */
+.map-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.map-link{margin:14px 0 0}
+.map-open{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:11px 22px;border-radius:6px;font-weight:600;font-size:14px;border:1.5px solid var(--blue);transition:background .2s}
+.map-open:hover,.map-open:focus-visible{background:var(--navy);border-color:var(--navy);color:#fff}
