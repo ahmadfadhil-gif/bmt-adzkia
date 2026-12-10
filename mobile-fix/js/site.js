@@ -94,11 +94,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if (e.key === 'Escape') closeAllMenus();
   });
 
-  // Foto pengurus interaktif: nama dan jabatan muncul saat diarahkan / diketuk
-  var teamPhoto = document.getElementById('teamPhoto');
-  if (teamPhoto) {
-    var tCard = document.getElementById('teamCard');
+  // Foto interaktif (pengurus dan pengelola): nama dan jabatan muncul saat diarahkan / diketuk
+  document.querySelectorAll('.team-photo').forEach(function (teamPhoto) {
+    var tCard = teamPhoto.querySelector('.team-card');
     var tSpots = teamPhoto.querySelectorAll('.hotspot');
+    if (!tCard || !tSpots.length) return;
     var pinned = null;
     var placeCard = function (h) {
       tCard.querySelector('strong').textContent = h.dataset.name || '';
@@ -121,16 +121,15 @@ document.addEventListener('DOMContentLoaded', function () {
       h.addEventListener('focus', function () { if (!pinned) placeCard(h); });
       h.addEventListener('blur', function () { if (!pinned) tCard.classList.remove('show'); });
       h.addEventListener('click', function (e) {
-        e.stopPropagation();
         if (pinned === h) { clearTeam(); return; }
         tSpots.forEach(function (x) { x.classList.remove('active'); });
         pinned = h; h.classList.add('active'); placeCard(h);
       });
     });
-    document.addEventListener('click', function (e) { if (!e.target.closest('.hotspot')) clearTeam(); });
+    document.addEventListener('click', function (e) { if (!(teamPhoto.contains(e.target) && e.target.closest('.hotspot'))) clearTeam(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') clearTeam(); });
     window.addEventListener('resize', clearTeam);
-  }
+  });
 
   // Slider hero beranda
   var slides = document.querySelectorAll('.hero-slide');
